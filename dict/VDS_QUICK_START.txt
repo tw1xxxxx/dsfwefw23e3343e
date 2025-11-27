@@ -1,0 +1,94 @@
+БЫСТРЫЙ СТАРТ: РАЗВЕРТЫВАНИЕ НА VDS
+=====================================
+
+✅ ДА, МОЖНО ПОДНЯТЬ НА VDS И ПОДВЯЗАТЬ ДОМЕН!
+
+КРАТКАЯ ИНСТРУКЦИЯ:
+-------------------
+
+1. ПОДКЛЮЧЕНИЕ К VDS
+   ssh root@ваш_ip
+
+2. УСТАНОВКА .NET 8.0
+   wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+   sudo dpkg -i packages-microsoft-prod.deb
+   sudo apt update
+   sudo apt install -y aspnetcore-runtime-8.0
+
+3. ЗАГРУЗКА ФАЙЛОВ
+   scp -r dict/* root@ваш_ip:/var/www/restaurant/
+
+4. ПРАВА ДОСТУПА
+   cd /var/www/restaurant
+   sudo chmod 755 Backend.dll
+   sudo chmod -R 775 wwwroot/
+
+5. SYSTEMD СЕРВИС
+   sudo nano /etc/systemd/system/restaurant.service
+   
+   [Unit]
+   Description=Restaurant Website Backend
+   After=network.target
+   
+   [Service]
+   Type=notify
+   WorkingDirectory=/var/www/restaurant
+   ExecStart=/usr/bin/dotnet /var/www/restaurant/Backend.dll
+   Restart=always
+   User=root
+   Environment=ASPNETCORE_ENVIRONMENT=Production
+   Environment=ASPNETCORE_URLS=http://localhost:5000
+   
+   [Install]
+   WantedBy=multi-user.target
+   
+   sudo systemctl daemon-reload
+   sudo systemctl enable restaurant
+   sudo systemctl start restaurant
+
+6. NGINX
+   sudo apt install -y nginx
+   sudo nano /etc/nginx/sites-available/restaurant
+   
+   server {
+       listen 80;
+       server_name ваш-домен.ru www.ваш-домен.ru;
+       location / {
+           proxy_pass http://localhost:5000;
+           proxy_set_header Host $host;
+           proxy_set_header X-Real-IP $remote_addr;
+           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+           proxy_set_header X-Forwarded-Proto $scheme;
+       }
+   }
+   
+   sudo ln -s /etc/nginx/sites-available/restaurant /etc/nginx/sites-enabled/
+   sudo nginx -t
+   sudo systemctl reload nginx
+
+7. FIREWALL
+   sudo ufw allow 22/tcp
+   sudo ufw allow 80/tcp
+   sudo ufw allow 443/tcp
+   sudo ufw enable
+
+8. DNS НАСТРОЙКА
+   В панели домена добавьте A-записи:
+   A    @    IP_вашего_VDS
+   A    www  IP_вашего_VDS
+
+9. SSL СЕРТИФИКАТ
+   sudo apt install -y certbot python3-certbot-nginx
+   sudo certbot --nginx -d ваш-домен.ru -d www.ваш-домен.ru
+
+ГОТОВО! Сайт будет доступен по https://ваш-домен.ru
+
+Подробная инструкция: VDS_DEPLOYMENT.md
+
+
+
+
+
+
+
+

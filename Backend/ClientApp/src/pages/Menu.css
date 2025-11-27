@@ -1,0 +1,795 @@
+/* Menu.css */
+.menu-page {
+  padding: 100px 20px 50px;
+  background-color: var(--background-color);
+  min-height: 100vh;
+  font-family: 'Georgia', serif;
+  transition: all 0.3s ease;
+}
+
+.menu-page .container {
+  max-width: 80vw !important; /* Ограничиваем до 80% ширины экрана, переопределяем глобальный стиль */
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.menu-title {
+  text-align: center;
+  color: var(--primary-color);
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.menu-category {
+  margin-bottom: 60px;
+}
+
+.category-title {
+  color: var(--primary-color);
+  border-bottom: 2px solid rgba(128, 128, 128, 0.2);
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  align-items: start; /* Карточки выравниваются по верху, не растягиваются */
+}
+
+/* На десктопных экранах принудительно 5 колонок с адаптивными размерами карточек */
+@media (min-width: 1400px) {
+  .menu-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    justify-items: stretch; /* Растягиваем карточки на всю ширину колонки */
+  }
+  
+  .menu-item {
+    width: 100%;
+    min-width: 200px;
+    max-width: 400px;
+    min-height: 300px;
+    max-height: 500px;
+    height: auto;
+    overflow: hidden; /* Скрываем переполнение */
+    margin: 0 auto; /* Центрируем карточку, если она меньше максимальной ширины */
+  }
+  
+  .item-content {
+    overflow-y: auto; /* Прокрутка контента, если не помещается */
+    flex: 1;
+    min-height: 0; /* Позволяет flex-элементу сжиматься */
+  }
+}
+
+.menu-item {
+  background: var(--white);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(128, 128, 128, 0.3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto; /* Автоматическая высота, не растягивается */
+  align-self: start; /* Выравнивание по верху, независимо от других карточек */
+  min-width: 0; /* Позволяет карточкам сжиматься в grid */
+}
+
+.menu-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  border-color: rgba(128, 128, 128, 0.3);
+}
+
+.item-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.item-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.menu-item:hover .item-image img {
+  transform: scale(1.08);
+}
+
+.item-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #CCCCCC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.item-image-placeholder .placeholder-icon {
+  font-size: 4rem;
+  opacity: 0.7;
+}
+
+.item-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  border-bottom: 1px dashed var(--accent-color);
+  padding-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.item-name {
+  color: var(--primary-color);
+  margin: 0;
+  font-size: 1.2rem;
+  flex: 1;
+  margin-right: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  min-width: 0; /* Позволяет тексту переноситься */
+}
+
+.item-price-weight {
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.item-price {
+  font-weight: bold;
+  color: var(--success-color);
+  font-size: 1.3rem;
+  display: block;
+  font-family: 'Arial', sans-serif;
+}
+
+.item-weight {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.details-btn {
+  background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+  color: var(--text-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  width: 100%;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.details-btn:hover {
+  background: linear-gradient(135deg, var(--secondary-light), var(--secondary-color));
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  color: var(--primary-color);
+}
+
+.item-description {
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(255, 248, 220, 0.7);
+  border-radius: 12px;
+  color: var(--text-color);
+  font-style: italic;
+  animation: fadeIn 0.4s ease;
+  border-left: 4px solid var(--secondary-color);
+  line-height: 1.5;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.empty-menu-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+
+.empty-menu-message h2 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.empty-menu-message p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Декоративные элементы */
+.menu-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.menu-item:hover::before {
+  opacity: 1;
+}
+
+/* Адаптивность */
+@media (max-width: 1399px) {
+  .menu-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Панель категорий */
+.category-bar {
+  position: relative; /* По умолчанию относительное позиционирование для десктопа */
+  left: 0;
+  right: 0;
+  background: transparent; /* Прозрачный фон */
+  backdrop-filter: blur(10px); /* Эффект размытия для лучшей читаемости */
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: none; /* Убрана тень */
+  z-index: 1001; /* Выше чем Header (z-index: 1000) */
+  padding: 10px 0;
+  opacity: 0; /* Начальное состояние - невидима */
+  transform: translateY(-100%); /* Начальное состояние - скрыта сверху */
+  pointer-events: none; /* Отключаем взаимодействие когда скрыта */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  margin-bottom: 20px; /* Отступ снизу для десктопа */
+  will-change: transform, opacity; /* Оптимизация для браузера */
+}
+
+/* Класс для показа панели */
+.category-bar.visible {
+  opacity: 1; /* Видима */
+  transform: translateY(0); /* Показана */
+  pointer-events: auto; /* Включаем взаимодействие */
+}
+
+/* Sticky состояние для десктопа */
+.category-bar.sticky {
+  position: fixed;
+  top: 0;
+  margin-bottom: 0;
+}
+
+.category-bar-scroll {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 15px;
+  gap: 10px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE и Edge */
+}
+
+/* На десктопе центрируем кнопки */
+@media (min-width: 769px) {
+  .category-bar-scroll {
+    justify-content: center;
+    flex-wrap: wrap; /* Позволяем перенос на новую строку если нужно */
+    overflow-x: visible; /* Убираем горизонтальный скролл на десктопе */
+  }
+}
+
+.category-bar-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.category-bar-button {
+  background: var(--background-color);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 10px 20px;
+  border-radius: 25px;
+  white-space: nowrap;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  font-family: 'Georgia', serif;
+}
+
+.category-bar-button:hover {
+  background: var(--primary-light);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.category-bar-button.active {
+  background: var(--primary-color);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Десктопная версия: панель всегда закреплена снизу топбара */
+@media (min-width: 769px) {
+  .category-bar {
+    display: block;
+    position: fixed; /* Всегда закреплена на десктопе */
+    top: var(--header-height, 80px); /* Прикрепляем снизу топбара (динамическая высота header) */
+    left: 0;
+    right: 0;
+    width: 100%;
+    opacity: 1; /* Видима на десктопе */
+    transform: translateY(0); /* Не скрыта на десктопе */
+    pointer-events: auto; /* Взаимодействие включено */
+    margin-bottom: 0;
+    box-shadow: none; /* Убрана тень */
+    z-index: 999; /* Ниже header (z-index: 1000) */
+    background: transparent; /* Прозрачный фон, только размытие */
+    backdrop-filter: blur(12px); /* Усиленный эффект размытия */
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  .category-bar.sticky {
+    /* На десктопе панель всегда sticky, класс оставлен для совместимости */
+  }
+  
+  /* Отступ сверху для контента, чтобы он не перекрывался панелью */
+  /* Учитываем: header (динамическая высота) + панель категорий (~50px) + отступ (~20px) */
+  .menu-page {
+    padding-top: calc(var(--header-height, 80px) + 70px);
+  }
+}
+
+@media (max-width: 768px) {
+  .category-bar {
+    display: block; /* Показываем панель на мобильных */
+    position: fixed; /* На мобильных всегда fixed */
+    top: 0;
+  }
+  
+  .category-bar.sticky {
+    position: fixed; /* На мобильных всегда fixed */
+    top: 0;
+  }
+  
+  .menu-page {
+    padding: 80px 10px 30px;
+    transition: padding-top 0.3s ease;
+  }
+  
+  /* Динамический отступ сверху, когда панель категорий видна */
+  .menu-page.category-bar-visible {
+    padding-top: 140px;
+  }
+  
+  .menu-title {
+    font-size: 2.2rem;
+  }
+  
+  .category-title {
+    font-size: 1.6rem;
+  }
+  
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .menu-item {
+    border-radius: 12px;
+  }
+  
+  .item-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .item-price-weight {
+    text-align: center;
+    margin-top: 8px;
+  }
+  
+  .item-name {
+    margin-right: 0;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+  }
+  
+  .details-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .item-content {
+    padding: 12px;
+  }
+  
+  .item-image {
+    height: 140px;
+  }
+  
+  .item-price {
+    font-size: 1.1rem;
+  }
+  
+  .item-weight {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-page {
+    padding: 80px 8px 30px;
+  }
+  
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .menu-item {
+    border-radius: 10px;
+  }
+  
+  .item-image {
+    height: 120px;
+  }
+  
+  .item-content {
+    padding: 10px;
+  }
+  
+  .item-name {
+    font-size: 1rem;
+  }
+  
+  .item-price {
+    font-size: 1rem;
+  }
+  
+  .item-weight {
+    font-size: 0.8rem;
+  }
+  
+  .details-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+  
+  .item-header {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+}
+
+/* Фоновый декор */
+.menu-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(135, 206, 235, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(210, 105, 30, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Специальные стили для разных категорий - обводка всегда серая полупрозрачная */
+.menu-category:nth-child(1) .menu-item {
+  border-color: rgba(128, 128, 128, 0.3);
+}
+
+.menu-category:nth-child(2) .menu-item {
+  border-color: rgba(128, 128, 128, 0.3);
+}
+
+.menu-category:nth-child(3) .menu-item {
+  border-color: rgba(128, 128, 128, 0.3);
+}
+
+.menu-category:nth-child(4) .menu-item {
+  border-color: rgba(128, 128, 128, 0.3);
+}
+
+/* Модальное окно для просмотра элемента меню */
+.menu-item-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent; /* Без затемнения */
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInMenuModal 0.3s ease;
+  cursor: pointer;
+  will-change: opacity;
+  /* Начальное состояние - скрыто, чтобы не было рывка */
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.menu-item-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  cursor: default;
+  max-width: 800px;
+  width: 90%;
+  will-change: transform, opacity;
+  /* Начальное состояние устанавливается через inline стили в JS */
+  /* Анимация применяется только после установки начальной позиции */
+}
+
+/* Анимация применяется через JS после установки начального состояния */
+.menu-item-modal-content:not(.closing) {
+  /* Анимация будет применена через requestAnimationFrame в JS */
+}
+
+.menu-item-modal-image-container {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-item-modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.menu-item-modal-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #CCCCCC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-item-modal-image-placeholder .placeholder-icon {
+  font-size: 6rem;
+  opacity: 0.7;
+}
+
+.menu-item-modal-info {
+  padding: 30px;
+  width: 100%;
+}
+
+.menu-item-modal-name {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin: 0 0 15px 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.menu-item-modal-price-weight {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+.menu-item-modal-price {
+  font-weight: bold;
+  color: var(--success-color);
+  font-size: 1.5rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.menu-item-modal-weight {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-left: 10px;
+}
+
+.menu-item-modal-description {
+  color: var(--text-color);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+  margin: 0;
+}
+
+.menu-item-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  color: var(--primary-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  line-height: 1;
+  padding: 0;
+  z-index: 10001;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item-modal-close:hover {
+  background: var(--white);
+  border-color: var(--primary-color);
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Анимация появления модального окна меню */
+@keyframes fadeInMenuModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Анимация масштабирования элемента меню из исходной позиции */
+@keyframes zoomInMenuItem {
+  from {
+    /* Начальное состояние уже установлено через inline стили */
+    /* Анимация просто переходит к финальному состоянию */
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Анимация закрытия элемента меню (обратная к zoomInMenuItem) */
+@keyframes zoomOutMenuItem {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(var(--initial-x) - 50vw),
+      calc(var(--initial-y) - 50vh)
+    ) scale(
+      calc(var(--initial-width) / min(90vw, 800px))
+    );
+    opacity: 0.7;
+  }
+}
+
+/* Применяем анимацию закрытия */
+.menu-item-modal-content.closing {
+  animation: zoomOutMenuItem 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.menu-item-modal-overlay.closing {
+  animation: fadeOutMenuModal 0.4s ease forwards;
+}
+
+@keyframes fadeOutMenuModal {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Адаптивность для модального окна меню */
+@media (max-width: 768px) {
+  .menu-item-modal-content {
+    max-width: 95vw;
+    width: 95%;
+    max-height: 95vh;
+  }
+
+  .menu-item-modal-image-container {
+    height: 300px;
+  }
+
+  .menu-item-modal-info {
+    padding: 20px;
+  }
+
+  .menu-item-modal-name {
+    font-size: 1.6rem;
+  }
+
+  .menu-item-modal-price {
+    font-size: 1.3rem;
+  }
+
+  .menu-item-modal-description {
+    font-size: 1rem;
+  }
+
+  .menu-item-modal-close {
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    font-size: 1.5rem;
+  }
+}

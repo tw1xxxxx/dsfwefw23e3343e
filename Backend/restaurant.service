@@ -1,0 +1,23 @@
+[Unit]
+Description=Restaurant Website Backend
+After=network.target
+
+[Service]
+Type=notify
+WorkingDirectory=/home/efwegewrgwekfqjn22/Backend/publish
+ExecStart=/usr/bin/dotnet /home/efwegewrgwekfqjn22/Backend/publish/Backend.dll
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=restaurant-backend
+User=root
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://localhost:5000
+
+# Логирование
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

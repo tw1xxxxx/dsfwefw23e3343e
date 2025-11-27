@@ -1,0 +1,20 @@
+{
+  "currentTheme": "default",
+  "themes": {
+    "elegant": {
+      "id": "elegant",
+      "name": "Элегантная синяя",
+      "primaryColor": "#2C3E50",
+      "primaryLight": "#34495E",
+      "primaryDark": "#1C2833",
+      "secondaryColor": "#3498DB",
+      "secondaryLight": "#5DADE2",
+      "secondaryDark": "#2980B9",
+      "accentColor": "#E74C3C",
+      "backgroundColor": "#ECF0F1",
+      "textColor": "#2C3E50",
+      "textLight": "#566573"
+    }
+  }
+}
+

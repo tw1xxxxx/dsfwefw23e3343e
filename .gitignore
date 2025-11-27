@@ -1,0 +1,21 @@
+# Защита menu.json от случайных коммитов
+# Раскомментируйте строки ниже, если хотите исключить menu.json из Git
+
+# Backend/ClientApp/public/menu.json
+# Backend/wwwroot/menu.json
+
+# Но сохраняем резервные копии
+!Backend/backups/menu_*.json
+
+# Стандартные исключения
+node_modules/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.DS_Store
+Thumbs.db
+
+
+
